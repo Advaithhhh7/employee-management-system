@@ -1,0 +1,85 @@
+
+<div class="login-page">
+
+  <div class="login-card">
+
+    <!-- Login Heading -->
+    <div class="login-heading">
+      <div class="login-logo">E</div>
+
+      <span class="welcome-tag">WELCOME BACK</span>
+
+      <h2>Sign in to your account</h2>
+      <p>Enter your credentials to access your dashboard.</p>
+    </div>
+
+    <!-- Login Form -->
+    <form (ngSubmit)="login()">
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email Address</label>
+
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="you@company.com"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <input
+          id="password"
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      <!-- Forgot Password -->
+      <div class="forgot-password">
+        <a routerLink="/forgot-password">Forgot password?</a>
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Sign In Button -->
+      <button
+        type="submit"
+        class="login-button"
+        [disabled]="loading"
+      >
+        {{ loading ? 'Signing in...' : 'Sign In' }}
+        <span *ngIf="!loading">→</span>
+      </button>
+
+    </form>
+
+    <!-- Register -->
+    <div class="register-section">
+      Don't have an account?
+      <a routerLink="/register">Create an account</a>
+    </div>
+
+    <!-- Security Information -->
+    <div class="login-security">
+      <span>🔒</span>
+      Secure employee access
+    </div>
+
+  </div>
+
+</div>

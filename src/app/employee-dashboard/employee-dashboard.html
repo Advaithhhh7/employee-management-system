@@ -1,0 +1,173 @@
+
+<div class="employee-layout">
+
+  <!-- Sidebar -->
+  <app-sidebar></app-sidebar>
+
+  <!-- Main Dashboard -->
+  <main class="dashboard-container">
+
+    <!-- Dashboard Overview -->
+    <ng-container *ngIf="router.url === '/employee-dashboard'">
+
+      <!-- Page Heading -->
+      <header class="dashboard-heading">
+        <div>
+          <span class="page-eyebrow">EMPLOYEE WORKSPACE</span>
+          <h1>My Dashboard</h1>
+          <p>Welcome back, {{ employee?.name || 'Employee' }}! Here's your overview.</p>
+        </div>
+
+        <div class="dashboard-date">
+          <span>YOUR WORKSPACE</span>
+          <strong>Employee Portal</strong>
+        </div>
+      </header>
+
+      <!-- Loading -->
+      <div class="dashboard-message loading" *ngIf="loading">
+        <span class="loading-dot"></span>
+        Loading your profile...
+      </div>
+
+      <!-- Error -->
+      <div class="dashboard-message error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Dashboard Content -->
+      <div class="dashboard-content" *ngIf="employee && !loading">
+
+        <!-- Summary Cards -->
+        <section class="summary-grid">
+
+          <div class="summary-card employee-id-card">
+            <div class="summary-card-top">
+              <span class="summary-icon blue-icon">#</span>
+              <span class="summary-label">EMPLOYEE ID</span>
+            </div>
+            <h2>{{ employee.id }}</h2>
+            <p>Your unique identification number</p>
+          </div>
+
+          <div class="summary-card department-card">
+            <div class="summary-card-top">
+              <span class="summary-icon purple-icon">▦</span>
+              <span class="summary-label">DEPARTMENT</span>
+            </div>
+            <h2>{{ employee.department || 'Not assigned' }}</h2>
+            <p>Your assigned department</p>
+          </div>
+
+          <div class="summary-card status-card">
+            <div class="summary-card-top">
+              <span class="summary-icon green-icon">✓</span>
+              <span class="summary-label">EMPLOYMENT STATUS</span>
+            </div>
+            <h2 class="status-value">{{ employee.status }}</h2>
+            <p>Your current employment status</p>
+          </div>
+
+        </section>
+
+
+        <!-- Profile Section -->
+        <section class="profile-card">
+
+          <div class="section-heading">
+            <div>
+              <span class="section-eyebrow">PERSONAL INFORMATION</span>
+              <h2>My Profile</h2>
+              <p>View your employee information and account details.</p>
+            </div>
+
+            <span class="profile-label">Employee Profile</span>
+          </div>
+
+
+          <!-- Profile Header -->
+          <div class="profile-header">
+
+            <div class="profile-avatar">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                alt="Employee profile picture"
+              />
+            </div>
+
+            <div class="profile-identity">
+              <h3>{{ employee.name }}</h3>
+              <p>{{ employee.department || 'Department not assigned' }}</p>
+              <span class="profile-status">
+                {{ employee.status }}
+              </span>
+            </div>
+
+          </div>
+
+
+          <!-- Profile Details -->
+          <div class="profile-details">
+
+            <div class="detail-item">
+              <span class="detail-icon">👤</span>
+              <div>
+                <label>Full Name</label>
+                <strong>{{ employee.name }}</strong>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-icon">✉</span>
+              <div>
+                <label>Email Address</label>
+                <strong>{{ employee.email }}</strong>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-icon">#</span>
+              <div>
+                <label>Employee ID</label>
+                <strong>{{ employee.id }}</strong>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-icon">▦</span>
+              <div>
+                <label>Department</label>
+                <strong>{{ employee.department || 'Not assigned' }}</strong>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-icon">₹</span>
+              <div>
+                <label>Monthly Salary</label>
+                <strong>{{ employee.salary | currency:'INR' }}</strong>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <span class="detail-icon">✓</span>
+              <div>
+                <label>Account Status</label>
+                <strong>{{ employee.status }}</strong>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </ng-container>
+
+    <!-- Child Pages -->
+    <router-outlet></router-outlet>
+
+  </main>
+
+</div>

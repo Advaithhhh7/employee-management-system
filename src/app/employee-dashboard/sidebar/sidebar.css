@@ -1,0 +1,213 @@
+
+/* ==========================================
+   EMPLOYEEHUB - EMPLOYEE SIDEBAR
+   Modern Navy Theme
+========================================== */
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #172554;
+  padding: 26px 16px 20px;
+  box-sizing: border-box;
+  color: #ffffff;
+}
+
+/* Brand Section */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 28px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #2563eb;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.brand-name h2 {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0 0 3px;
+  letter-spacing: -0.4px;
+}
+
+.brand-name span {
+  color: #93c5fd;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+/* Section Label */
+.sidebar-section-label {
+  padding: 0 12px;
+  margin-bottom: 12px;
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* Navigation */
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Navigation Links */
+.sidebar-menu a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 13px;
+  min-height: 46px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s ease,
+              color 0.2s ease,
+              transform 0.2s ease;
+}
+
+/* SVG Icons */
+.sidebar-menu a svg {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  color: #94a3b8;
+  transition: color 0.2s ease,
+              transform 0.2s ease;
+}
+
+/* Hover */
+.sidebar-menu a:hover {
+  background: #263b6a;
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+.sidebar-menu a:hover svg {
+  color: #93c5fd;
+}
+
+/* Active Link */
+.sidebar-menu a.active {
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Active Indicator */
+.sidebar-menu a.active::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 10px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: 0 5px 5px 0;
+  background: #93c5fd;
+}
+
+.sidebar-menu a.active svg {
+  color: #ffffff;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: auto;
+  padding: 16px 10px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-icon {
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  display: grid;
+  place-items: center;
+  background: #263b6a;
+  border-radius: 9px;
+  color: #93c5fd;
+}
+
+.footer-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.sidebar-footer div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sidebar-footer strong {
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sidebar-footer span {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    height: auto;
+    padding: 15px;
+  }
+
+  .sidebar-brand {
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+  }
+
+  .sidebar-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sidebar-menu a {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 10px;
+  }
+
+  .sidebar-menu a.active::before {
+    display: none;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+}

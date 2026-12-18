@@ -1,0 +1,122 @@
+
+<div class="app-layout">
+
+  <header class="app-header" *ngIf="authService.isLoggedIn()">
+
+    <!-- Brand -->
+    <div class="header-brand">
+      <div class="brand-icon">E</div>
+      <span>Employee<span class="brand-highlight">Hub</span></span>
+    </div>
+
+    <!-- Header Right -->
+    <div class="header-right">
+
+      <span class="welcome-text">
+        Welcome, {{ authService.getUser()?.name }}
+      </span>
+
+      <span class="role-badge">
+        {{ authService.getRole() }}
+      </span>
+
+      <!-- Profile Menu -->
+      <div class="profile-menu-container">
+
+        <!-- Clickable Profile Picture -->
+        <button
+          type="button"
+          class="profile-avatar"
+          (click)="toggleProfileMenu()"
+          [attr.aria-expanded]="isProfileMenuOpen"
+          aria-label="Open profile menu">
+
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+            alt="Employee Profile"
+          />
+
+        </button>
+
+        <!-- Profile Popup -->
+        <div
+          class="profile-dropdown"
+          *ngIf="isProfileMenuOpen">
+
+          <!-- Close Button -->
+          <button
+            type="button"
+            class="profile-close-btn"
+            (click)="isProfileMenuOpen = false"
+            aria-label="Close profile menu">
+            &times;
+          </button>
+
+          <!-- Account Information -->
+          <div class="profile-account">
+
+            <div class="account-avatar">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                alt="Profile"
+              />
+            </div>
+
+            <div class="account-details">
+              <h3>{{ authService.getUser()?.name }}</h3>
+
+              <p>{{ authService.getUser()?.email }}</p>
+
+              <span class="account-role">
+                {{ authService.getRole() }}
+              </span>
+            </div>
+
+          </div>
+
+          <!-- Divider -->
+          <div class="profile-divider"></div>
+
+          <!-- Logout -->
+          <button
+            type="button"
+            class="dropdown-logout-btn"
+            (click)="logout()">
+
+            <svg viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round">
+
+              <path d="M10 17l5-5-5-5"></path>
+              <path d="M15 12H3"></path>
+              <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+
+            </svg>
+
+            <span>Logout</span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer" *ngIf="authService.isLoggedIn()">
+    <span>© 2026 EmployeeHub</span>
+    <span>Employee Management System</span>
+  </footer>
+
+</div>

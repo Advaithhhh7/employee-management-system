@@ -1,0 +1,78 @@
+
+<aside class="sidebar">
+
+ 
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav">
+
+    <div class="nav-section-label">WORKSPACE</div>
+
+    <!-- Dashboard -->
+    <a
+      routerLink="/hr-dashboard"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="sidebar-link">
+
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="8" height="8" rx="1.5"></rect>
+        <rect x="13" y="3" width="8" height="5" rx="1.5"></rect>
+        <rect x="13" y="10" width="8" height="11" rx="1.5"></rect>
+        <rect x="3" y="13" width="8" height="8" rx="1.5"></rect>
+      </svg>
+
+      <span>Dashboard</span>
+    </a>
+
+    <!-- Employee Management -->
+    <a
+      routerLink="/hr-dashboard/employees"
+      routerLinkActive="active"
+      class="sidebar-link">
+
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="10" cy="7" r="4"></circle>
+        <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
+
+      <span>Employee Management</span>
+    </a>
+
+    <!-- Leave Approvals -->
+    <a
+      routerLink="/hr-dashboard/leaves"
+      routerLinkActive="active"
+      class="sidebar-link">
+
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+        <path d="M16 3v4M8 3v4M3 11h18"></path>
+        <path d="m9 16 2 2 4-4"></path>
+      </svg>
+
+      <span>Leave Approvals</span>
+    </a>
+
+  </nav>
+
+  <!-- Sidebar Footer -->
+  <div class="sidebar-footer">
+    <div class="footer-divider"></div>
+
+    <div class="footer-content">
+      <div class="footer-avatar">H</div>
+
+      <div class="footer-details">
+        <strong>HR Portal</strong>
+        <span>Management Workspace</span>
+      </div>
+    </div>
+  </div>
+
+</aside>

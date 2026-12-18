@@ -1,0 +1,211 @@
+
+/* ========================================
+   HR SIDEBAR
+======================================== */
+
+.sidebar {
+  width: 230px;
+  min-width: 230px;
+  min-height: 100vh;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #172554;
+  padding: 25px 16px 20px;
+  box-sizing: border-box;
+  color: #ffffff;
+}
+
+/* ========================================
+   BRAND SECTION
+======================================== */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 9px;
+  margin-bottom: 42px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.brand-details h2 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 5px;
+  letter-spacing: -0.3px;
+}
+
+.brand-details span {
+  display: block;
+  color: #93a4c8;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.nav-section-label {
+  color: #8192b7;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  padding: 0 12px;
+  margin-bottom: 10px;
+}
+
+.sidebar-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 46px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: #c1cde3;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.sidebar-link svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: #9aabc9;
+  transition: color 0.2s ease;
+}
+
+.sidebar-link span {
+  line-height: 1.4;
+}
+
+.sidebar-link:hover {
+  background: #263b6a;
+  color: #ffffff;
+}
+
+.sidebar-link:hover svg {
+  color: #ffffff;
+}
+
+/* Active Navigation */
+.sidebar-link.active {
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.sidebar-link.active svg {
+  color: #ffffff;
+}
+
+/* ========================================
+   SIDEBAR FOOTER
+======================================== */
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 20px 8px 0;
+}
+
+.footer-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  margin-bottom: 19px;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.footer-avatar {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #263b6a;
+  color: #bfdbfe;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.footer-details strong {
+  display: block;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.footer-details span {
+  display: block;
+  color: #93a4c8;
+  font-size: 10px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    height: auto;
+    padding: 16px;
+  }
+
+  .sidebar-brand {
+    margin-bottom: 22px;
+  }
+
+  .sidebar-nav {
+    gap: 6px;
+  }
+
+  .nav-section-label {
+    margin-bottom: 5px;
+  }
+
+  .sidebar-link {
+    min-height: 42px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+}

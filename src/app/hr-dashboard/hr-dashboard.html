@@ -1,0 +1,144 @@
+
+<div class="hr-layout">
+
+  <!-- HR Sidebar -->
+  <app-hr-sidebar></app-hr-sidebar>
+
+  <div class="hr-dashboard">
+
+    <!-- Main Dashboard Overview -->
+    <ng-container *ngIf="router.url === '/hr-dashboard'">
+
+      <!-- Dashboard Header -->
+      <header class="dashboard-header">
+        <div>
+          <span class="page-eyebrow">HR MANAGEMENT PORTAL</span>
+          <h1>HR Dashboard</h1>
+          <p>Welcome back! Here's an overview of your workforce.</p>
+        </div>
+
+        <div class="dashboard-header-badge">
+          <span class="header-status-dot"></span>
+          HR Workspace
+        </div>
+      </header>
+
+      <!-- Loading State -->
+      <div *ngIf="loading" class="dashboard-loading">
+        <div class="loading-spinner"></div>
+        <p>Loading dashboard statistics...</p>
+      </div>
+
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="error-message">
+        <span class="error-icon">!</span>
+        {{ errorMessage }}
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="hr-summary-grid" *ngIf="!loading">
+
+        <!-- Total Employees -->
+        <div class="hr-summary-card">
+          <div class="summary-card-top">
+            <div class="summary-icon blue-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="10" cy="7" r="4"></circle>
+                <path d="M20 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <span class="summary-category">WORKFORCE</span>
+          </div>
+
+          <span class="summary-label">Total Employees</span>
+          <h2>{{ totalEmployees }}</h2>
+          <p class="summary-description">Registered employees</p>
+        </div>
+
+        <!-- Active Employees -->
+        <div class="hr-summary-card">
+          <div class="summary-card-top">
+            <div class="summary-icon green-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="m8 12 2.5 2.5L16 9"></path>
+              </svg>
+            </div>
+            <span class="summary-category">CURRENT</span>
+          </div>
+
+          <span class="summary-label">Active Employees</span>
+          <h2>{{ activeEmployees }}</h2>
+          <p class="summary-description">Currently active</p>
+        </div>
+
+        <!-- Inactive Employees -->
+        <div class="hr-summary-card">
+          <div class="summary-card-top">
+            <div class="summary-icon orange-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M9 9l6 6M15 9l-6 6"></path>
+              </svg>
+            </div>
+            <span class="summary-category">STATUS</span>
+          </div>
+
+          <span class="summary-label">Inactive Employees</span>
+          <h2>{{ inactiveEmployees }}</h2>
+          <p class="summary-description">Currently inactive</p>
+        </div>
+
+        <!-- Pending Leave Requests -->
+        <div class="hr-summary-card">
+          <div class="summary-card-top">
+            <div class="summary-icon purple-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M16 3v4M8 3v4M3 11h18"></path>
+                <path d="M12 15v3M10.5 16.5h3"></path>
+              </svg>
+            </div>
+            <span class="summary-category">REQUIRES ACTION</span>
+          </div>
+
+          <span class="summary-label">Pending Leave Requests</span>
+          <h2>{{ pendingLeaves }}</h2>
+          <p class="summary-description">Awaiting HR review</p>
+        </div>
+
+      </div>
+
+      <!-- Dashboard Information -->
+      <section class="dashboard-info" *ngIf="!loading">
+        <div class="info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 11v5M12 8h.01"></path>
+          </svg>
+        </div>
+
+        <div>
+          <h3>Workforce Overview</h3>
+          <p>
+            Monitor employee records, track workforce status, and review
+            pending leave requests from your HR workspace.
+          </p>
+        </div>
+      </section>
+
+    </ng-container>
+
+    <!-- Child Route Pages -->
+    <router-outlet></router-outlet>
+
+  </div>
+
+</div>

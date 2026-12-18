@@ -1,0 +1,940 @@
+
+<div class="leave-approvals-container">
+
+  <!-- Page Heading -->
+  <header class="page-heading">
+
+    <div>
+      <span class="page-eyebrow">HR WORKSPACE</span>
+
+      <h1>Leave Approvals</h1>
+
+      <p>
+        Review employee leave applications and manage approval requests.
+      </p>
+    </div>
+
+    <div class="approval-header-badge">
+      <span class="header-dot"></span>
+      Leave Management
+    </div>
+
+  </header>
+
+  <!-- ========================================
+       SUMMARY CARDS
+  ========================================= -->
+
+  <div class="approval-summary">
+
+    <!-- Total Requests -->
+    <div class="summary-card">
+
+      <div class="summary-card-top">
+
+        <div class="summary-icon blue-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M16 3v4M8 3v4M3 11h18"></path>
+
+          </svg>
+
+        </div>
+
+        <span class="summary-category">
+          ALL REQUESTS
+        </span>
+
+      </div>
+
+      <span class="summary-label">Total Requests</span>
+
+      <h2>{{ summary.total }}</h2>
+
+      <p class="summary-description">
+        All employee applications
+      </p>
+
+    </div>
+
+    <!-- Pending Requests -->
+    <div class="summary-card">
+
+      <div class="summary-card-top">
+
+        <div class="summary-icon orange-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v5l3 2"></path>
+
+          </svg>
+
+        </div>
+
+        <span class="summary-category">
+          ACTION NEEDED
+        </span>
+
+      </div>
+
+      <span class="summary-label">Pending Requests</span>
+
+      <h2>{{ getCount('Pending') }}</h2>
+
+      <p class="summary-description">
+        Awaiting HR review
+      </p>
+
+    </div>
+
+    <!-- Approved Requests -->
+    <div class="summary-card">
+
+      <div class="summary-card-top">
+
+        <div class="summary-icon green-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m8 12 2.5 2.5L16 9"></path>
+
+          </svg>
+
+        </div>
+
+        <span class="summary-category">
+          SUCCESSFUL
+        </span>
+
+      </div>
+
+      <span class="summary-label">Approved Requests</span>
+
+      <h2>{{ getCount('Approved') }}</h2>
+
+      <p class="summary-description">
+        Approved employee leaves
+      </p>
+
+    </div>
+
+    <!-- Rejected Requests -->
+    <div class="summary-card">
+
+      <div class="summary-card-top">
+
+        <div class="summary-icon red-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m9 9 6 6M15 9l-6 6"></path>
+
+          </svg>
+
+        </div>
+
+        <span class="summary-category">
+          DECLINED
+        </span>
+
+      </div>
+
+      <span class="summary-label">Rejected Requests</span>
+
+      <h2>{{ getCount('Rejected') }}</h2>
+
+      <p class="summary-description">
+        Rejected employee leaves
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       EMPLOYEE LEAVE REQUESTS
+  ========================================= -->
+
+  <section class="requests-card">
+
+    <!-- Section Heading -->
+    <div class="requests-heading">
+
+      <div>
+
+        <h2>Employee Leave Requests</h2>
+
+        <p>
+          Review employee applications and update their status.
+        </p>
+
+      </div>
+
+      <!-- Stable Record Count -->
+      <span class="requests-count">
+        {{ totalRecords }} Records
+      </span>
+
+    </div>
+
+    <!-- ========================================
+         SEARCH AND FILTER TOOLBAR
+    ========================================= -->
+
+    <div class="filter-toolbar">
+
+      <!-- Employee Search -->
+      <div class="filter-group search-group">
+
+        <label for="employeeSearch">
+          Search Employee
+        </label>
+
+        <div class="search-input-wrapper">
+
+          <!-- Search Icon -->
+          <svg
+            class="search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-4-4"></path>
+
+          </svg>
+
+          <!-- Search Input -->
+          <input
+            id="employeeSearch"
+            type="search"
+            class="search-input"
+            placeholder="Search by name or email..."
+            maxlength="100"
+            autocomplete="off"
+            [ngModel]="searchTerm"
+            (ngModelChange)="onSearchChange($event)"
+            [disabled]="updatingId !== null">
+
+          <!-- Background Search Spinner -->
+          <span
+            class="search-spinner"
+            [class.spinner-visible]="isRefreshing || searchPending"
+            aria-hidden="true">
+          </span>
+
+        </div>
+
+      </div>
+
+      <!-- Status Filter -->
+      <div class="filter-group">
+
+        <label for="statusFilter">
+          Status
+        </label>
+
+        <select
+          id="statusFilter"
+          class="filter-select"
+          [ngModel]="selectedStatus"
+          (ngModelChange)="onStatusChange($event)"
+          [disabled]="updatingId !== null">
+
+          <option value="">
+            All Statuses
+          </option>
+
+          <option
+            *ngFor="let status of statusOptions"
+            [value]="status">
+
+            {{ status }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- Leave Type Filter -->
+      <div class="filter-group">
+
+        <label for="leaveTypeFilter">
+          Leave Type
+        </label>
+
+        <select
+          id="leaveTypeFilter"
+          class="filter-select"
+          [ngModel]="selectedLeaveType"
+          (ngModelChange)="onLeaveTypeChange($event)"
+          [disabled]="updatingId !== null">
+
+          <option value="">
+            All Leave Types
+          </option>
+
+          <option
+            *ngFor="let type of leaveTypeOptions"
+            [value]="type">
+
+            {{ type }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- Clear Filters Button -->
+      <div class="filter-actions">
+
+        <button
+          type="button"
+          class="clear-filters-btn"
+          [disabled]="!hasActiveFilters || updatingId !== null"
+          (click)="clearFilters()">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="M3 12a9 9 0 1 1 3 6.7"></path>
+            <path d="M3 4v8h8"></path>
+
+          </svg>
+
+          Clear Filters
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- ========================================
+         STABLE FILTER INFORMATION
+    ========================================= -->
+
+    <div
+      class="filter-information"
+      aria-live="polite">
+
+      <span class="filter-result-dot"></span>
+
+      <!-- Background Loading Information -->
+      <span *ngIf="isBusy">
+
+        Updating leave requests...
+
+      </span>
+
+      <!-- Error Information -->
+      <span *ngIf="!isBusy && errorMessage">
+
+        Refresh required. Previous results may be outdated.
+
+      </span>
+
+      <!-- Record Information -->
+      <span *ngIf="!isBusy && !errorMessage">
+
+        Showing {{ totalRecords }} records
+        out of {{ summary.total }} total requests.
+
+      </span>
+
+    </div>
+
+    <!-- ========================================
+         SUCCESS MESSAGE
+    ========================================= -->
+
+    <div
+      *ngIf="successMessage"
+      class="feedback-message success-message"
+      role="status">
+
+      {{ successMessage }}
+
+    </div>
+
+    <!-- ========================================
+         ERROR MESSAGE
+    ========================================= -->
+
+    <div
+      *ngIf="errorMessage"
+      class="feedback-message error-message"
+      role="alert">
+
+      {{ errorMessage }}
+
+      <button
+        type="button"
+        class="retry-btn"
+        [disabled]="isBusy || updatingId !== null"
+        (click)="loadLeaveRequests(
+          hasActiveFilters ? 1 : currentPage,
+          pageSize
+        )">
+
+        Refresh
+
+      </button>
+
+    </div>
+
+    <!-- ========================================
+         STABLE TABLE WRAPPER
+    ========================================= -->
+
+    <div
+      class="table-wrapper stable-table"
+      [class.table-refreshing]="isRefreshing || searchPending"
+      [style.min-height.px]="48 + (pageSize * 62)"
+      [attr.aria-busy]="isBusy">
+
+      <!-- Background Loading Progress Bar -->
+      <div
+        class="table-progress"
+        [class.progress-visible]="isRefreshing || searchPending"
+        aria-hidden="true">
+
+        <div class="table-progress-bar"></div>
+
+      </div>
+
+      <!-- Leave Requests Table -->
+      <table>
+
+        <!-- Table Header -->
+        <thead>
+
+          <tr>
+
+            <th class="col-employee">
+              EMPLOYEE NAME
+            </th>
+
+            <th class="col-type">
+              LEAVE TYPE
+            </th>
+
+            <th class="col-date">
+              START DATE
+            </th>
+
+            <th class="col-date">
+              END DATE
+            </th>
+
+            <th class="col-reason">
+              REASON
+            </th>
+
+            <th class="col-status">
+              STATUS
+            </th>
+
+            <th class="col-action">
+              ACTION
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <!-- Table Body -->
+        <tbody>
+
+          <!-- ========================================
+               INITIAL LOADING ONLY
+          ========================================= -->
+
+          <tr *ngIf="loading">
+
+            <td colspan="7">
+
+              <div
+                class="table-loading"
+                role="status">
+
+                <span class="loading-spinner"></span>
+
+                Loading leave requests...
+
+              </div>
+
+            </td>
+
+          </tr>
+
+          <!-- ========================================
+               KEEP TABLE VISIBLE DURING SEARCH
+          ========================================= -->
+
+          <ng-container *ngIf="!loading">
+
+            <tr
+              *ngFor="
+                let leave of leaveRequests;
+                trackBy: trackByLeaveId
+              ">
+
+              <!-- Employee Name and Email -->
+              <td>
+
+                <div class="employee-name-cell">
+
+                  <div class="employee-avatar">
+
+                    {{
+                      (leave.employeeName || '?')
+                        .charAt(0)
+                        .toUpperCase()
+                    }}
+
+                  </div>
+
+                  <div class="employee-details">
+
+                    <strong>
+                      {{ leave.employeeName }}
+                    </strong>
+
+                    <span
+                      class="employee-email"
+                      [title]="leave.email">
+
+                      {{ leave.email }}
+
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </td>
+
+              <!-- Leave Type -->
+              <td>
+
+                <span class="leave-type-badge">
+
+                  {{ leave.leaveType }}
+
+                </span>
+
+              </td>
+
+              <!-- Start Date -->
+              <td class="date-cell">
+
+                {{ leave.startDate | date:'dd-MMM-yyyy':'UTC' }}
+
+              </td>
+
+              <!-- End Date -->
+              <td class="date-cell">
+
+                {{ leave.endDate | date:'dd-MMM-yyyy':'UTC' }}
+
+              </td>
+
+              <!-- Leave Reason -->
+              <td>
+
+                <span class="reason-text">
+
+                  {{ leave.reason }}
+
+                </span>
+
+              </td>
+
+              <!-- Leave Status -->
+              <td>
+
+                <span
+                  class="status-badge"
+                  [ngClass]="leave.status.toLowerCase()">
+
+                  <span class="status-dot"></span>
+
+                  {{ leave.status }}
+
+                </span>
+
+              </td>
+
+              <!-- Approval Actions -->
+              <td>
+
+                <div class="approval-actions">
+
+                  <!-- Approve Button -->
+                  <button
+                    *ngIf="leave.status === 'Pending'"
+                    type="button"
+                    class="approve-btn"
+                    [disabled]="
+                      isBusy ||
+                      updatingId !== null ||
+                      !!errorMessage
+                    "
+                    (click)="updateStatus(leave.id, 'Approved')">
+
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round">
+
+                      <path d="m5 12 4 4L19 6"></path>
+
+                    </svg>
+
+                    Approve
+
+                  </button>
+
+                  <!-- Reject Button -->
+                  <button
+                    *ngIf="leave.status === 'Pending'"
+                    type="button"
+                    class="reject-btn"
+                    [disabled]="
+                      isBusy ||
+                      updatingId !== null ||
+                      !!errorMessage
+                    "
+                    (click)="updateStatus(leave.id, 'Rejected')">
+
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round">
+
+                      <path d="M18 6 6 18M6 6l12 12"></path>
+
+                    </svg>
+
+                    Reject
+
+                  </button>
+
+                  <!-- Completed Status -->
+                  <span
+                    *ngIf="leave.status !== 'Pending'"
+                    class="completed-label">
+
+                    Completed
+
+                  </span>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+            <!-- ========================================
+                 EMPTY STATE
+            ========================================= -->
+
+            <tr
+              *ngIf="
+                leaveRequests.length === 0 &&
+                !errorMessage
+              ">
+
+              <td colspan="7">
+
+                <div class="empty-state">
+
+                  <div class="empty-icon">
+
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round">
+
+                      <circle cx="10" cy="10" r="6"></circle>
+                      <path d="m15 15 5 5"></path>
+
+                    </svg>
+
+                  </div>
+
+                  <h3>
+
+                    {{
+                      isBusy
+                        ? 'Updating leave requests...'
+                        : hasActiveFilters
+                          ? 'No matching leave requests'
+                          : 'No leave requests found'
+                    }}
+
+                  </h3>
+
+                  <p>
+
+                    {{
+                      isBusy
+                        ? 'Please wait while we retrieve your results.'
+                        : hasActiveFilters
+                          ? 'Try changing your search or filter options.'
+                          : 'Employee leave applications will appear here.'
+                    }}
+
+                  </p>
+
+                  <button
+                    *ngIf="hasActiveFilters"
+                    type="button"
+                    class="empty-reset-btn"
+                    [disabled]="isBusy || updatingId !== null"
+                    (click)="clearFilters()">
+
+                    Clear Filters
+
+                  </button>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+            <!-- ========================================
+                 ERROR STATE
+            ========================================= -->
+
+            <tr
+              *ngIf="
+                leaveRequests.length === 0 &&
+                errorMessage
+              ">
+
+              <td colspan="7">
+
+                <div class="empty-state">
+
+                  <h3>
+                    Unable to display leave requests
+                  </h3>
+
+                  <p>
+                    Please refresh and try again.
+                  </p>
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          </ng-container>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- ========================================
+         PERSISTENT PAGINATION
+    ========================================= -->
+
+    <div class="pagination-container">
+
+      <!-- Rows Per Page -->
+      <div class="pagination-left">
+
+        <label for="leavePageSize">
+
+          Rows per page:
+
+        </label>
+
+        <select
+          id="leavePageSize"
+          class="page-size-select"
+          [value]="pageSize"
+          [disabled]="
+            isBusy ||
+            updatingId !== null ||
+            !!errorMessage ||
+            totalRecords === 0
+          "
+          (change)="changePageSize($event)">
+
+          <option
+            *ngFor="let size of pageSizeOptions"
+            [value]="size"
+            [selected]="size === pageSize">
+
+            {{ size }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+      <!-- Record Information -->
+      <div
+        class="pagination-info"
+        aria-live="polite">
+
+        Showing
+
+        <strong>
+          {{ startRecord }}–{{ endRecord }}
+        </strong>
+
+        of
+
+        <strong>
+          {{ totalRecords }}
+        </strong>
+
+        records
+
+      </div>
+
+      <!-- Page Navigation -->
+      <nav
+        class="pagination-controls"
+        aria-label="Leave request pages">
+
+        <!-- Previous Page -->
+        <button
+          type="button"
+          class="pagination-btn navigation-btn"
+          [disabled]="
+            currentPage === 1 ||
+            isBusy ||
+            updatingId !== null ||
+            !!errorMessage
+          "
+          (click)="previousPage()">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="m15 18-6-6 6-6"></path>
+
+          </svg>
+
+          Previous
+
+        </button>
+
+        <!-- Page Numbers -->
+        <button
+          *ngFor="let page of pageNumbers"
+          type="button"
+          class="pagination-btn page-number"
+          [class.active-page]="page === currentPage"
+          [attr.aria-current]="page === currentPage ? 'page' : null"
+          [disabled]="
+            isBusy ||
+            updatingId !== null ||
+            !!errorMessage ||
+            totalRecords === 0
+          "
+          (click)="goToPage(page)">
+
+          {{ page }}
+
+        </button>
+
+        <!-- Next Page -->
+        <button
+          type="button"
+          class="pagination-btn navigation-btn"
+          [disabled]="
+            currentPage >= totalPages ||
+            isBusy ||
+            updatingId !== null ||
+            !!errorMessage
+          "
+          (click)="nextPage()">
+
+          Next
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="m9 18 6-6-6-6"></path>
+
+          </svg>
+
+        </button>
+
+      </nav>
+
+    </div>
+
+  </section>
+
+</div>
